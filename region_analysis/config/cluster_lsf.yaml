@@ -1,0 +1,31 @@
+# LSF cluster configuration for Snakemake.
+# Tune queue, time, and mem_mb to your environment.
+#
+# For SLURM users: replace this file with a SLURM profile, or use
+# snakemake --slurm with Snakemake's built-in SLURM executor plugin.
+
+__default__:
+  queue: "short"      # TODO: replace with your actual queue
+  time: "04:00"       # walltime HH:MM
+  mem_mb: 8000
+  threads: 4
+
+download_sumstats:
+  time: "02:00"
+  mem_mb: 4000
+  threads: 1
+
+harmonize_sumstats:
+  time: "04:00"
+  mem_mb: 8000
+  threads: 2
+
+make_regions_from_loci:
+  time: "01:00"
+  mem_mb: 2000
+  threads: 1
+
+prepare_ld_plink:
+  time: "24:00"
+  mem_mb: 32000
+  threads: 4
